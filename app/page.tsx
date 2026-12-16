@@ -18,7 +18,7 @@ const MODEL =
 const KNEE_TARGET = 90;
 const HIP_TARGET = Math.round(params.k * KNEE_TARGET + params.b);
 
-// Live phase from the knee angle. 160° matches RepTracker's default `up`; "Dasar" is within 10° of parallel.
+// Live phase from the knee angle.
 type Phase = "Berdiri" | "Gerak" | "Dasar";
 const PHASES: Phase[] = ["Berdiri", "Gerak", "Dasar"];
 const phaseOf = (knee: number): Phase => (knee >= 160 ? "Berdiri" : knee <= KNEE_TARGET + 10 ? "Dasar" : "Gerak");
